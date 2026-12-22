@@ -1,3 +1,17 @@
+# dependencies
+node_modules
+.pnpm-store/
+
+# testing
+coverage
+
+# build
+dist
+
+# typescript
+*.tsbuildinfo
+
+# local-chain helper
 tools/local-chain/deployments/local.json
 tools/local-chain/vendor/
 tools/local-chain/.forge-fhevm/

@@ -50,7 +50,9 @@ async function fetchJson(url: string): Promise<unknown> {
   return response.json();
 }
 
-function writeVaultSources(payload: { sources?: Record<string, { content?: string } | string> }): void {
+function writeVaultSources(payload: {
+  sources?: Record<string, { content?: string } | string>;
+}): void {
   const sources = payload.sources ?? {};
   for (const [path, meta] of Object.entries(sources)) {
     if (!path.startsWith("src/")) continue;
@@ -69,13 +71,19 @@ async function main(): Promise<void> {
   const protocolDir = join(root, ".protocol-apps");
   rmSync(protocolDir, { recursive: true, force: true });
   run("git", ["clone", "--filter=blob:none", "--sparse", pins.protocolApps.repo, protocolDir]);
-  run("git", ["sparse-checkout", "set", "contracts/wrapper/src/wrapper", "contracts/registry/src/registry"], protocolDir);
+  run(
+    "git",
+    ["sparse-checkout", "set", "contracts/wrapper/src/wrapper", "contracts/registry/src/registry"],
+    protocolDir,
+  );
   run("git", ["checkout", pins.protocolApps.sha], protocolDir);
 
   rmSync(join(root, "vendor"), { recursive: true, force: true });
   mkdirSync(join(root, "vendor/wrapper"), { recursive: true });
   mkdirSync(join(root, "vendor/registry"), { recursive: true });
-  cpSync(join(protocolDir, "contracts/wrapper/src/wrapper"), join(root, "vendor/wrapper"), { recursive: true });
+  cpSync(join(protocolDir, "contracts/wrapper/src/wrapper"), join(root, "vendor/wrapper"), {
+    recursive: true,
+  });
   cpSync(
     join(protocolDir, "contracts/registry/src/registry/ConfidentialTokenWrappersRegistry.sol"),
     join(root, "vendor/registry/ConfidentialTokenWrappersRegistry.sol"),
@@ -84,7 +92,9 @@ async function main(): Promise<void> {
 
   mkdirSync(join(root, "vendor/vault"), { recursive: true });
   for (const url of Object.values(pins.sourcify) as string[]) {
-    writeVaultSources((await fetchJson(url)) as { sources?: Record<string, { content?: string } | string> });
+    writeVaultSources(
+      (await fetchJson(url)) as { sources?: Record<string, { content?: string } | string> },
+    );
   }
 
   run("forge", ["soldeer", "install"]);

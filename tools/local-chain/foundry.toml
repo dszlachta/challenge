@@ -8,12 +8,10 @@ evm_version = "cancun"
 optimizer = false
 via_ir = false
 # Official wrappers/registry exceed the 24KB limit unless compiled like protocol-apps.
-additional_compiler_profiles = [
-    { name = "protocol", optimizer = true, optimizer_runs = 800 },
-]
+additional_compiler_profiles = [{ name = "protocol", optimizer = true, optimizer_runs = 800 }]
 compilation_restrictions = [
-    { paths = "vendor/wrapper/**", min_optimizer_runs = 800, max_optimizer_runs = 800 },
-    { paths = "vendor/registry/**", min_optimizer_runs = 800, max_optimizer_runs = 800 },
+  { paths = "vendor/wrapper/**", min_optimizer_runs = 800, max_optimizer_runs = 800 },
+  { paths = "vendor/registry/**", min_optimizer_runs = 800, max_optimizer_runs = 800 },
 ]
 
 [dependencies]

@@ -13,7 +13,12 @@ const fhevm = {
   kmsVerifier: "0x901F8942346f7AB3a01F6D7613119Bca447Bb030",
 };
 
-function run(command: string, args: string[], env: NodeJS.ProcessEnv = process.env, cwd = root): string {
+function run(
+  command: string,
+  args: string[],
+  env: NodeJS.ProcessEnv = process.env,
+  cwd = root,
+): string {
   const result = spawnSync(command, args, { cwd, env, encoding: "utf8" });
   if (result.stdout) process.stdout.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
@@ -58,7 +63,16 @@ function requireCode(label: string, address: string): void {
 function forgeScript(script: string, env: NodeJS.ProcessEnv): Record<string, string> {
   const output = run(
     "forge",
-    ["script", script, "--rpc-url", rpcUrl, "--broadcast", "--private-key", privateKey, "--non-interactive"],
+    [
+      "script",
+      script,
+      "--rpc-url",
+      rpcUrl,
+      "--broadcast",
+      "--private-key",
+      privateKey,
+      "--non-interactive",
+    ],
     { ...process.env, ...env },
   );
   return parsePrinted(output);
@@ -89,7 +103,12 @@ async function main(): Promise<void> {
 
   try {
     await waitForChain();
-    run("./deploy-local.sh", ["--skip-build", "--rpc-url", rpcUrl], process.env, join(root, ".forge-fhevm"));
+    run(
+      "./deploy-local.sh",
+      ["--skip-build", "--rpc-url", rpcUrl],
+      process.env,
+      join(root, ".forge-fhevm"),
+    );
     requireCode("ACL", fhevm.acl);
     requireCode("FHEVMExecutor", fhevm.executor);
     requireCode("KMSVerifier", fhevm.kmsVerifier);
@@ -121,9 +140,16 @@ async function main(): Promise<void> {
       CSHARE_A: wrappers.CSHARE_A,
       CSHARE_B: wrappers.CSHARE_B,
     });
-    requireKeys(batchers, ["DEPOSIT_BATCHER_A", "REDEEM_BATCHER_A", "DEPOSIT_BATCHER_B", "REDEEM_BATCHER_B"]);
+    requireKeys(batchers, [
+      "DEPOSIT_BATCHER_A",
+      "REDEEM_BATCHER_A",
+      "DEPOSIT_BATCHER_B",
+      "REDEEM_BATCHER_B",
+    ]);
 
-    const router = forgeScript("foundry_scripts/DeployRouter.s.sol:DeployRouter", { REGISTRY: registry.REGISTRY });
+    const router = forgeScript("foundry_scripts/DeployRouter.s.sol:DeployRouter", {
+      REGISTRY: registry.REGISTRY,
+    });
     requireKeys(router, ["ROUTER"]);
 
     const addresses: LocalAddresses = {

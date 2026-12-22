@@ -2,10 +2,39 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "local:up": "pnpm --dir tools/local-chain run up",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --no-error-on-unmatched-pattern",
+    "lint:fix": "oxlint --fix --fix-suggestions --no-error-on-unmatched-pattern",
     "local:down": "pnpm --dir tools/local-chain run down",
     "local:logs": "pnpm --dir tools/local-chain run logs",
+    "local:test": "pnpm --dir tools/local-chain run test",
+    "local:up": "pnpm --dir tools/local-chain run up",
     "local:wait": "pnpm --dir tools/local-chain run wait",
-    "local:test": "pnpm --dir tools/local-chain run test"
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "caniuse-lite": "^1.0.30001700",
+    "eslint-plugin-compat": "^7.0.2",
+    "eslint-plugin-es-x": "^10.1.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "6.0.3"
+  },
+  "browserslist": [
+    "chrome >= 105",
+    "edge >= 105",
+    "android >= 105",
+    "and_chr >= 105",
+    "ios_saf >= 15.6",
+    "safari >= 15.6",
+    "firefox >= 115",
+    "samsung >= 20"
+  ],
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=11"
   }
 }

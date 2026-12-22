@@ -109,7 +109,12 @@ function requireShape(data: LocalJson): void {
   check("local.json chainId", data.chainId === 31337, String(data.chainId));
   check("local.json rpcUrl", data.rpcUrl === rpcUrl, data.rpcUrl);
   check("local.json deployer", Boolean(data.deployer));
-  check("local.json fhevm", Boolean(data.fhevm?.acl && data.fhevm.executor && data.fhevm.kmsVerifier && data.fhevm.inputVerifier));
+  check(
+    "local.json fhevm",
+    Boolean(
+      data.fhevm?.acl && data.fhevm.executor && data.fhevm.kmsVerifier && data.fhevm.inputVerifier,
+    ),
+  );
   check("local.json tokens", Boolean(data.usdc && data.cUsdc && data.registry && data.router));
   check("local.json two vaults", data.vaults?.length === 2, String(data.vaults?.length));
 }
@@ -158,15 +163,20 @@ async function main(): Promise<void> {
     );
     check(
       `${wrapper.name} IERC7984`,
-      first(call(wrapper.address, "supportsInterface(bytes4)(bool)", IERC7984)).toLowerCase() === "true",
+      first(call(wrapper.address, "supportsInterface(bytes4)(bool)", IERC7984)).toLowerCase() ===
+        "true",
     );
     check(
       `${wrapper.name} IERC7984ERC20Wrapper`,
-      first(call(wrapper.address, "supportsInterface(bytes4)(bool)", erc7984Wrapper)).toLowerCase() === "true",
+      first(
+        call(wrapper.address, "supportsInterface(bytes4)(bool)", erc7984Wrapper),
+      ).toLowerCase() === "true",
     );
     check(
       `${wrapper.name} registry valid`,
-      first(call(data.registry, "isConfidentialTokenValid(address)(bool)", wrapper.address)).toLowerCase() === "true",
+      first(
+        call(data.registry, "isConfidentialTokenValid(address)(bool)", wrapper.address),
+      ).toLowerCase() === "true",
     );
   }
 
@@ -176,21 +186,57 @@ async function main(): Promise<void> {
   );
 
   for (const vault of data.vaults) {
-    check(`${vault.id} asset`, addr(call(vault.vault, "asset()(address)")) === data.usdc.toLowerCase());
+    check(
+      `${vault.id} asset`,
+      addr(call(vault.vault, "asset()(address)")) === data.usdc.toLowerCase(),
+    );
     check(`${vault.id} seeded`, uint(call(vault.vault, "totalSupply()(uint256)")) > 0n);
 
-    check(`${vault.id} deposit fromToken`, addr(call(vault.depositBatcher, "fromToken()(address)")) === data.cUsdc.toLowerCase());
-    check(`${vault.id} deposit toToken`, addr(call(vault.depositBatcher, "toToken()(address)")) === vault.cShare.toLowerCase());
-    check(`${vault.id} deposit vault`, addr(call(vault.depositBatcher, "vault()(address)")) === vault.vault.toLowerCase());
-    check(`${vault.id} deposit minBatchAge`, uint(call(vault.depositBatcher, "minBatchAge()(uint256)")) === 0n);
-    check(`${vault.id} deposit callbackDeadline`, uint(call(vault.depositBatcher, "callbackDeadline()(uint256)")) === 3600n);
-    check(`${vault.id} deposit maxSlippageBps`, uint(call(vault.depositBatcher, "maxSlippageBps()(uint16)")) === 0n);
+    check(
+      `${vault.id} deposit fromToken`,
+      addr(call(vault.depositBatcher, "fromToken()(address)")) === data.cUsdc.toLowerCase(),
+    );
+    check(
+      `${vault.id} deposit toToken`,
+      addr(call(vault.depositBatcher, "toToken()(address)")) === vault.cShare.toLowerCase(),
+    );
+    check(
+      `${vault.id} deposit vault`,
+      addr(call(vault.depositBatcher, "vault()(address)")) === vault.vault.toLowerCase(),
+    );
+    check(
+      `${vault.id} deposit minBatchAge`,
+      uint(call(vault.depositBatcher, "minBatchAge()(uint256)")) === 0n,
+    );
+    check(
+      `${vault.id} deposit callbackDeadline`,
+      uint(call(vault.depositBatcher, "callbackDeadline()(uint256)")) === 3600n,
+    );
+    check(
+      `${vault.id} deposit maxSlippageBps`,
+      uint(call(vault.depositBatcher, "maxSlippageBps()(uint16)")) === 0n,
+    );
 
-    check(`${vault.id} redeem fromToken`, addr(call(vault.redeemBatcher, "fromToken()(address)")) === vault.cShare.toLowerCase());
-    check(`${vault.id} redeem toToken`, addr(call(vault.redeemBatcher, "toToken()(address)")) === data.cUsdc.toLowerCase());
-    check(`${vault.id} redeem vault`, addr(call(vault.redeemBatcher, "vault()(address)")) === vault.vault.toLowerCase());
-    check(`${vault.id} redeem minBatchAge`, uint(call(vault.redeemBatcher, "minBatchAge()(uint256)")) === 0n);
-    check(`${vault.id} redeem callbackDeadline`, uint(call(vault.redeemBatcher, "callbackDeadline()(uint256)")) === 3600n);
+    check(
+      `${vault.id} redeem fromToken`,
+      addr(call(vault.redeemBatcher, "fromToken()(address)")) === vault.cShare.toLowerCase(),
+    );
+    check(
+      `${vault.id} redeem toToken`,
+      addr(call(vault.redeemBatcher, "toToken()(address)")) === data.cUsdc.toLowerCase(),
+    );
+    check(
+      `${vault.id} redeem vault`,
+      addr(call(vault.redeemBatcher, "vault()(address)")) === vault.vault.toLowerCase(),
+    );
+    check(
+      `${vault.id} redeem minBatchAge`,
+      uint(call(vault.redeemBatcher, "minBatchAge()(uint256)")) === 0n,
+    );
+    check(
+      `${vault.id} redeem callbackDeadline`,
+      uint(call(vault.redeemBatcher, "callbackDeadline()(uint256)")) === 3600n,
+    );
   }
 
   const mintAmount = 5_000_000n;
@@ -222,10 +268,15 @@ async function main(): Promise<void> {
   send(data.cUsdc, "wrap(address,uint256)", data.deployer, wrapAmount.toString());
   check(
     "cUSDC wrap pulls USDC",
-    uint(call(data.usdc, "balanceOf(address)(uint256)", data.cUsdc)) === wrapperUsdcBefore + wrapAmount,
+    uint(call(data.usdc, "balanceOf(address)(uint256)", data.cUsdc)) ===
+      wrapperUsdcBefore + wrapAmount,
   );
   const supplyHandle = first(call(data.cUsdc, "confidentialTotalSupply()(bytes32)"));
-  check("cUSDC confidentialTotalSupply handle", supplyHandle !== "0x" + "0".repeat(64), supplyHandle);
+  check(
+    "cUSDC confidentialTotalSupply handle",
+    supplyHandle !== "0x" + "0".repeat(64),
+    supplyHandle,
+  );
 
   console.log("smoke checks passed");
 }

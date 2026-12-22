@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/oxfmt/configuration_schema.json",
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "objectWrap": "collapse",
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "pnpm-lock.yaml",
+    "CHANGELOG.md",
+    "coverage",
+    "*.tsbuildinfo",
+    "tools/local-chain/deployments/local.json",
+    "tools/local-chain/vendor",
+    "tools/local-chain/.forge-fhevm",
+    "tools/local-chain/out",
+    "tools/local-chain/cache",
+    "tools/local-chain/broadcast",
+    "tools/local-chain/dependencies",
+    "tools/local-chain/lib",
+    "tools/local-chain/pnpm-lock.yaml"
+  ]
+}
