@@ -1,0 +1,30 @@
+{
+  "protocolApps": {
+    "repo": "https://github.com/zama-ai/protocol-apps.git",
+    "sha": "6226ea35ce98eda2b38eea36ee983abc9c42d00b"
+  },
+  "forgeFhevm": {
+    "repo": "https://github.com/zama-ai/forge-fhevm.git",
+    "sha": "062a5f037618206179addae3ef86f7d47a38ce18"
+  },
+  "solc": "0.8.28",
+  "evm": "cancun",
+  "foundryImage": "ghcr.io/foundry-rs/foundry:v1.11.0",
+  "node": "24",
+  "dependencies": {
+    "@fhevm/solidity": "0.13.0",
+    "@openzeppelin/confidential-contracts": {
+      "version": "0.5.3",
+      "rev": "4a4f6c71f58b75e391899b57e42e3b73d288dfe3"
+    },
+    "@openzeppelin/contracts": "5.1.0",
+    "@openzeppelin/contracts-upgradeable": "5.1.0",
+    "@encrypted-types": "0.0.4",
+    "forge-std": "1.14.0"
+  },
+  "sourcify": {
+    "depositBatcher": "https://sourcify.dev/server/v2/contract/11155111/0x5964855395836727Cf62E32d534B54Ccd855eB03?fields=sources,compilation",
+    "redeemBatcher": "https://sourcify.dev/server/v2/contract/11155111/0x6475e7D437eC86C0dB95F97b603998F712682c92?fields=sources,compilation",
+    "router": "https://sourcify.dev/server/v2/contract/11155111/0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8?fields=sources,compilation"
+  }
+}

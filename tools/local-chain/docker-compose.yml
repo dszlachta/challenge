@@ -1,0 +1,18 @@
+services:
+  local-chain:
+    build: .
+    ports:
+      - "8545:8545"
+    volumes:
+      - ./deployments:/app/deployments
+    entrypoint: ["node", "scripts/start-local.ts"]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "cast chain-id --rpc-url http://127.0.0.1:8545 | grep -qx 31337 && test -f /app/deployments/local.json",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 180s

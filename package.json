@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "local:up": "pnpm --dir tools/local-chain run up",
+    "local:down": "pnpm --dir tools/local-chain run down",
+    "local:logs": "pnpm --dir tools/local-chain run logs",
+    "local:wait": "pnpm --dir tools/local-chain run wait",
+    "local:test": "pnpm --dir tools/local-chain run test"
+  }
+}

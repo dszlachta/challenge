@@ -1,0 +1,10 @@
+tools/local-chain/deployments/local.json
+tools/local-chain/vendor/
+tools/local-chain/.forge-fhevm/
+tools/local-chain/out/
+tools/local-chain/cache/
+tools/local-chain/broadcast/
+tools/local-chain/dependencies/
+tools/local-chain/lib/
+tools/local-chain/node_modules/
+tools/local-chain/pnpm-lock.yaml

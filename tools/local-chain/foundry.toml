@@ -1,0 +1,33 @@
+[profile.default]
+src = "src"
+script = "foundry_scripts"
+out = "out"
+libs = ["dependencies"]
+solc = "0.8.28"
+evm_version = "cancun"
+optimizer = false
+via_ir = false
+# Official wrappers/registry exceed the 24KB limit unless compiled like protocol-apps.
+additional_compiler_profiles = [
+    { name = "protocol", optimizer = true, optimizer_runs = 800 },
+]
+compilation_restrictions = [
+    { paths = "vendor/wrapper/**", min_optimizer_runs = 800, max_optimizer_runs = 800 },
+    { paths = "vendor/registry/**", min_optimizer_runs = 800, max_optimizer_runs = 800 },
+]
+
+[dependencies]
+"@fhevm-solidity" = "0.13.0"
+"@openzeppelin-contracts" = "5.1.0"
+"@openzeppelin-contracts-upgradeable" = "5.1.0"
+"@encrypted-types" = "0.0.4"
+forge-std = "1.14.0"
+
+[dependencies."@openzeppelin-confidential-contracts"]
+version = "0.5.3"
+git = "https://github.com/OpenZeppelin/openzeppelin-confidential-contracts.git"
+rev = "4a4f6c71f58b75e391899b57e42e3b73d288dfe3"
+
+[soldeer]
+remappings_generate = false
+remappings_regenerate = false

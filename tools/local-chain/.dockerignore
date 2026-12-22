@@ -1,0 +1,11 @@
+vendor
+lib
+dependencies
+.forge-fhevm
+out
+cache
+broadcast
+deployments/local.json
+node_modules
+pnpm-lock.yaml
+scripts/smoke.ts

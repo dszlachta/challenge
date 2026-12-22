@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "up": "node scripts/wait-ready.ts --start",
+    "down": "docker compose down",
+    "logs": "docker compose logs -f",
+    "wait": "node scripts/wait-ready.ts",
+    "test": "node scripts/smoke.ts"
+  }
+}
