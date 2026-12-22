@@ -80,7 +80,7 @@
   },
   "overrides": [
     {
-      "files": ["src/**"],
+      "files": ["app/**", "deposits/**", "withdrawals/**"],
       "rules": {
         "compat/compat": "error",
         "es-x/no-class-static-block": "error",

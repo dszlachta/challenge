@@ -1,7 +1,17 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "types": ["node"], "tsBuildInfoFile": ".tsbuildinfo" },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["node_modules", "dist", "tools"],
-  "files": []
+  "compilerOptions": { "types": ["node", "vite/client"], "tsBuildInfoFile": ".tsbuildinfo" },
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "app/**/*.json",
+    "deposits/**/*.ts",
+    "deposits/**/*.tsx",
+    "withdrawals/**/*.ts",
+    "withdrawals/**/*.tsx",
+    "demo-data.ts",
+    "demo-data.json",
+    "vite.config.ts"
+  ],
+  "exclude": ["node_modules", "dist", "tools"]
 }

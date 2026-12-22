@@ -11,6 +11,14 @@ dist
 # typescript
 *.tsbuildinfo
 
+# local vite overrides
+vite.config.local.ts
+
+# env
+.env
+.env.local
+.env.*.local
+
 # local-chain helper
 tools/local-chain/deployments/local.json
 tools/local-chain/vendor/
