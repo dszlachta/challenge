@@ -10,6 +10,7 @@ import {Addresses} from "./Addresses.sol";
 contract DeployMocks is Script {
     address private constant DEPLOYER = 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266;
     uint256 private constant SEED = 1_000_000_000;
+    uint256 private constant WALLET_USDC = 5_000_000_000;
 
     function run() external {
         vm.startBroadcast();
@@ -17,7 +18,7 @@ contract DeployMocks is Script {
         MockERC4626 vaultA = new MockERC4626(IERC20(address(usdc)), "Vault A", "vA");
         MockERC4626 vaultB = new MockERC4626(IERC20(address(usdc)), "Vault B", "vB");
 
-        usdc.mint(DEPLOYER, SEED * 2);
+        usdc.mint(DEPLOYER, SEED * 2 + WALLET_USDC);
         usdc.approve(address(vaultA), SEED);
         usdc.approve(address(vaultB), SEED);
         vaultA.deposit(SEED, DEPLOYER);

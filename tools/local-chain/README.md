@@ -37,5 +37,6 @@ pnpm local:down
 ## Notes
 
 - Chain ID `31337`.
+- After deploy, Anvil's first default wallet `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266` holds 5000 mock USDC.
 - Two seeded mock ERC-4626 vaults share one `cUSDC` wrapper so a vault group can use the router.
 - Third-party sources are fetched at image build from the pins in `pins.json`. They are not committed.

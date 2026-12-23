@@ -147,6 +147,10 @@ async function main(): Promise<void> {
   }
 
   check("USDC decimals", uint(call(data.usdc, "decimals()(uint8)")) === 6n);
+  check(
+    "deployer USDC balance",
+    uint(call(data.usdc, "balanceOf(address)(uint256)", data.deployer)) === 5_000_000_000n,
+  );
 
   const wrappers = [
     { name: "cUSDC", address: data.cUsdc, underlying: data.usdc },

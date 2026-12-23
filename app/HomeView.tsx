@@ -36,9 +36,7 @@ export function HomeView({ demoMode, walletAddress, onShield, onHome, onEarn }: 
         <div className="mt-6 grid grid-cols-4 gap-2">
           {actions.map((action) => (
             <div key={action.id} className="flex flex-col items-center gap-2">
-              <div
-                className="flex h-14 w-14 items-center justify-center rounded-full border border-card-border text-white"
-              >
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-card-border text-white">
                 <ActionIcon id={action.id} />
               </div>
               <span className="text-[13px] text-white">{action.label}</span>
