@@ -1,15 +1,25 @@
 import { useState } from "react";
+import { shortenAddress } from "../app/address";
 import { demoWithdrawAmount } from "../demo-data";
 
-// TODO: fill Withdraw from with the active wallet once wallet connection is added.
 const mockWithdrawFrom = "0x60a304...92d075";
 const mockBalance = "0.00";
 
 type WithdrawalStatus = "idle" | "loading" | "error";
 
-type WithdrawalViewProps = { demoMode: boolean; onCancel: () => void; onSuccess: () => void };
+type WithdrawalViewProps = {
+  demoMode: boolean;
+  walletAddress: string | undefined;
+  onCancel: () => void;
+  onSuccess: () => void;
+};
 
-export function WithdrawalView({ demoMode, onCancel, onSuccess }: WithdrawalViewProps) {
+export function WithdrawalView({
+  demoMode,
+  walletAddress,
+  onCancel,
+  onSuccess,
+}: WithdrawalViewProps) {
   const [amount, setAmount] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<WithdrawalStatus>("idle");
@@ -21,6 +31,11 @@ export function WithdrawalView({ demoMode, onCancel, onSuccess }: WithdrawalView
   const receiveUsd = formatUsd(displayedAmount);
   const busy = status === "loading";
   const amountLocked = busy || demoMode;
+  const withdrawFrom = demoMode
+    ? mockWithdrawFrom
+    : walletAddress === undefined
+      ? ""
+      : shortenAddress(walletAddress);
 
   async function submit() {
     setError(null);
@@ -44,7 +59,7 @@ export function WithdrawalView({ demoMode, onCancel, onSuccess }: WithdrawalView
 
       <p className="mt-8 text-[15px] text-muted">Withdraw from</p>
       <div className="mt-2 rounded-[18px] bg-card px-4 py-2 text-[16px] text-white">
-        {mockWithdrawFrom}
+        {withdrawFrom}
       </div>
 
       <p className="mt-5 text-[15px] text-muted">Network</p>

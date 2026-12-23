@@ -16,7 +16,7 @@ type SuccessSource = "deposit" | "withdrawal";
 
 export function App() {
   const { open, close } = useAppKit();
-  const { isConnected, status } = useAppKitAccount();
+  const { address, isConnected, status } = useAppKitAccount();
   const { disconnect } = useDisconnect();
   const { chainId, switchNetwork } = useAppKitNetwork();
   const [view, setView] = useState<ViewId>("home");
@@ -111,6 +111,7 @@ export function App() {
       {view === "deposit" ? (
         <DepositView
           demoMode={demoMode}
+          walletAddress={address}
           onCancel={() => {
             setView("token");
           }}
@@ -123,6 +124,7 @@ export function App() {
       {view === "withdrawal" ? (
         <WithdrawalView
           demoMode={demoMode}
+          walletAddress={address}
           onCancel={() => {
             setView("token");
           }}

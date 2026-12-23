@@ -1,15 +1,20 @@
 import { useState } from "react";
+import { shortenAddress } from "../app/address";
 import { demoDepositAmount } from "../demo-data";
 
-// TODO: fill Deposit from with the active wallet once wallet connection is added.
 const mockDepositFrom = "0x60a304...92d075";
 const mockBalance = "0.00";
 
 type DepositStatus = "idle" | "loading" | "error";
 
-type DepositViewProps = { demoMode: boolean; onCancel: () => void; onSuccess: () => void };
+type DepositViewProps = {
+  demoMode: boolean;
+  walletAddress: string | undefined;
+  onCancel: () => void;
+  onSuccess: () => void;
+};
 
-export function DepositView({ demoMode, onCancel, onSuccess }: DepositViewProps) {
+export function DepositView({ demoMode, walletAddress, onCancel, onSuccess }: DepositViewProps) {
   const [amount, setAmount] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<DepositStatus>("idle");
@@ -20,6 +25,11 @@ export function DepositView({ demoMode, onCancel, onSuccess }: DepositViewProps)
   const receiveUsd = formatUsd(displayedAmount);
   const busy = status === "loading";
   const amountLocked = busy || demoMode;
+  const depositFrom = demoMode
+    ? mockDepositFrom
+    : walletAddress === undefined
+      ? ""
+      : shortenAddress(walletAddress);
 
   async function submit() {
     setError(null);
@@ -44,7 +54,7 @@ export function DepositView({ demoMode, onCancel, onSuccess }: DepositViewProps)
       <label className="mt-8 block text-[15px] text-muted">
         Deposit from
         <div className="mt-2 rounded-[18px] bg-card px-4 py-2 text-[16px] text-white">
-          {mockDepositFrom}
+          {depositFrom}
         </div>
       </label>
 

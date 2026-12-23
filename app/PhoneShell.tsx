@@ -1,5 +1,6 @@
 import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
 import type { ReactNode } from "react";
+import { shortenAddress } from "./address";
 
 type PhoneShellProps = {
   children: ReactNode;
@@ -54,12 +55,4 @@ export function PhoneShell({ children, demoMode, onDemoModeChange }: PhoneShellP
       </div>
     </div>
   );
-}
-
-function shortenAddress(address: string): string {
-  if (address.length <= 13) {
-    return address;
-  }
-
-  return `${address.slice(0, 8)}...${address.slice(-6)}`;
 }
