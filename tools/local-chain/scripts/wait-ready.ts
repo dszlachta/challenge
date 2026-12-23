@@ -38,10 +38,18 @@ function containerRunning(): boolean {
   return result.status === 0 && result.stdout.trim().length > 0;
 }
 
+function settlerRunning(): boolean {
+  const result = spawnSync("docker", ["compose", "exec", "-T", "local-chain", "ps", "aux"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  return result.status === 0 && result.stdout.includes("scripts/settle-batches.ts");
+}
+
 async function waitUntilReady(): Promise<void> {
   const deadline = Date.now() + 300_000;
   while (Date.now() < deadline) {
-    if ((await rpcReady()) && existsSync(addressFile)) {
+    if ((await rpcReady()) && existsSync(addressFile) && settlerRunning()) {
       console.log(`RPC ${rpcUrl}`);
       console.log(`addresses ${addressFile}`);
       return;

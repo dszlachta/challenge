@@ -1,15 +1,23 @@
-import { useAppKitAccount, useDisconnect } from "@reown/appkit/react";
+import { useDisconnect } from "@reown/appkit/react";
 import type { ReactNode } from "react";
-import { shortenAddress } from "./address";
+import { shortenAddress } from "../helpers/shortenAddress";
+import type { WalletAddress } from "../helpers/walletAddress";
+import { isDev } from "./appkit";
+import { DevChainSelect } from "./DevChainSelect";
 
 type PhoneShellProps = {
   children: ReactNode;
   demoMode: boolean;
+  walletAddress: WalletAddress | undefined;
   onDemoModeChange: (demoMode: boolean) => void;
 };
 
-export function PhoneShell({ children, demoMode, onDemoModeChange }: PhoneShellProps) {
-  const { address, isConnected } = useAppKitAccount();
+export function PhoneShell({
+  children,
+  demoMode,
+  walletAddress,
+  onDemoModeChange,
+}: PhoneShellProps) {
   const { disconnect } = useDisconnect();
 
   return (
@@ -32,9 +40,10 @@ export function PhoneShell({ children, demoMode, onDemoModeChange }: PhoneShellP
             />
           </button>
         </div>
-        {isConnected && address !== undefined ? (
+        {walletAddress !== undefined ? (
           <div className="flex items-center gap-2 text-white">
-            <span>{shortenAddress(address)}</span>
+            {isDev ? <DevChainSelect /> : null}
+            <span>{shortenAddress(walletAddress)}</span>
             <button
               type="button"
               className="cursor-pointer rounded-full border border-card-border px-2.5 py-0.5"

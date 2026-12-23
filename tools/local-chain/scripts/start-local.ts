@@ -94,8 +94,10 @@ async function main(): Promise<void> {
     ["--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337"],
     { stdio: "inherit" },
   );
+  let settler: ChildProcess | undefined;
 
   const shutdown = () => {
+    if (settler !== undefined && !settler.killed) settler.kill("SIGTERM");
     if (!anvil.killed) anvil.kill("SIGTERM");
   };
   process.on("SIGTERM", shutdown);
@@ -168,6 +170,13 @@ async function main(): Promise<void> {
     };
     writeAddresses(addresses);
     if (!existsSync(addressFile)) throw new Error("failed to write deployments/local.json");
+
+    settler = spawn("node", ["scripts/settle-batches.ts"], { cwd: root, stdio: "inherit" });
+    settler.on("exit", (code, signal) => {
+      if (code !== 0 && code !== null) {
+        process.stderr.write(`settle-batches exited with ${code ?? signal}\n`);
+      }
+    });
   } catch (error) {
     shutdown();
     throw error;

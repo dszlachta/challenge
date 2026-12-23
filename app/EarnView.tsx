@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ScreenHeader } from "../ui/ScreenHeader";
 import { BottomNav } from "./BottomNav";
 
 type AssetCard = {
@@ -14,7 +14,7 @@ type AssetCard = {
 const filters = ["All", "EUR", "USD", "ETH"] as const;
 
 const assets: AssetCard[] = [
-  { id: "cusd", name: "cUSD", subtitle: "Zama", apy: "5.07% APY", icon: "usd", clickable: true },
+  { id: "cusdc", name: "cUSDC", subtitle: "Zama", apy: "5.07% APY", icon: "usd", clickable: true },
   { id: "eur", name: "EUR", apy: "5.14% APY", icon: "eur" },
   { id: "usd-bold", name: "USD", subtitle: "Bold", apy: "9.27% APY", icon: "bolt" },
   { id: "usd-rwas", name: "USD", subtitle: "RWAs", apy: "6.93% APY", icon: "bank" },
@@ -34,15 +34,7 @@ export function EarnView({
 }) {
   return (
     <>
-      <header className="flex items-center justify-between px-5 pt-4 pb-3">
-        <HeaderIcon label="Profile">
-          <PersonIcon />
-        </HeaderIcon>
-        <h1 className="font-display text-[28px] leading-none text-gold">Earn</h1>
-        <HeaderIcon label="Help">
-          <HelpIcon />
-        </HeaderIcon>
-      </header>
+      <ScreenHeader title="Earn" />
 
       <div className="flex-1 overflow-y-auto px-4 pb-4">
         <div className="mb-6 flex gap-2">
@@ -113,17 +105,6 @@ function AssetCardBody({ asset }: { asset: AssetCard }) {
   );
 }
 
-function HeaderIcon({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div
-      aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-card-border text-white"
-    >
-      {children}
-    </div>
-  );
-}
-
 function AssetIcon({ icon }: { icon: AssetCard["icon"] }) {
   if (icon === "gold") {
     return (
@@ -138,40 +119,10 @@ function AssetIcon({ icon }: { icon: AssetCard["icon"] }) {
       {icon === "eur" ? <span className="text-lg leading-none">€</span> : null}
       {icon === "bolt" ? <BoltIcon /> : null}
       {icon === "bank" ? <BankIcon /> : null}
-      {icon === "eth" ? <EthIcon /> : null}
+      {icon === "eth" ? <EthMark /> : null}
       {icon === "btc" ? <span className="text-base leading-none">₿</span> : null}
       {icon === "usd" ? <span className="text-lg leading-none">$</span> : null}
     </div>
-  );
-}
-
-function PersonIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <circle cx="12" cy="8" r="3.2" />
-      <path d="M5.5 19c1.4-3.2 3.6-4.8 6.5-4.8S17.1 15.8 18.5 19" />
-    </svg>
-  );
-}
-
-function HelpIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M9.2 9.2a2.8 2.8 0 1 1 3.7 2.6c-.8.4-1.4 1-1.4 1.9" />
-      <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
-    </svg>
   );
 }
 
@@ -191,7 +142,7 @@ function BankIcon() {
   );
 }
 
-function EthIcon() {
+function EthMark() {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
       <path d="M12 2 5 12.2 12 16l7-3.8L12 2zm0 15.2L5 13.4 12 22l7-8.6-7 3.8z" />

@@ -1,7 +1,10 @@
 @import "tailwindcss";
+@source "../confidential-assets";
 @source "../deposits";
 @source "../withdrawals";
 @source "../shields";
+@source "../vaults";
+@source "../ui";
 
 @theme {
   --color-canvas: #050505;

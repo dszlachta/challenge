@@ -1,12 +1,13 @@
-import { useAppKit, useAppKitAccount, useAppKitNetwork, useDisconnect } from "@reown/appkit/react";
-import { sepolia } from "@reown/appkit/networks";
-import { useEffect, useRef, useState } from "react";
-import { isDev } from "./appkit";
+import { useAppKit, useAppKitAccount, useDisconnect } from "@reown/appkit/react";
+import { useEffect, useState } from "react";
+import { DemoDepositView } from "../deposits/DemoDepositView";
 import { DepositView } from "../deposits/DepositView";
 import { demoDepositTxId, demoShieldTxId, demoWithdrawTxId } from "../demo-data";
+import { parseWalletAddress } from "../helpers/walletAddress";
+import { DemoShieldView } from "../shields/DemoShieldView";
 import { ShieldView } from "../shields/ShieldView";
+import { DemoWithdrawalView } from "../withdrawals/DemoWithdrawalView";
 import { WithdrawalView } from "../withdrawals/WithdrawalView";
-import { DevInjectedWallet } from "./DevInjectedWallet";
 import { EarnView } from "./EarnView";
 import { HomeView } from "./HomeView";
 import { PhoneShell } from "./PhoneShell";
@@ -17,18 +18,25 @@ import type { ViewId } from "./views";
 type SuccessSource = "deposit" | "withdrawal" | "shield";
 
 export function App() {
+  // Wallet modal and connection state from Reown.
   const { open, close } = useAppKit();
   const { address, isConnected, status } = useAppKitAccount();
   const { disconnect } = useDisconnect();
-  const { chainId, switchNetwork } = useAppKitNetwork();
+
+  // Current screen, demo preference, and the last success transaction.
   const [view, setView] = useState<ViewId>("home");
   const [demoPreference, setDemoPreference] = useState(true);
   const [successSource, setSuccessSource] = useState<SuccessSource>("deposit");
-  const requestedSepolia = useRef(false);
+  const [successTxId, setSuccessTxId] = useState(demoDepositTxId);
+
+  // Demo mode stays on only while no wallet is connecting or connected.
   const walletActive = isConnected || status === "connecting" || status === "reconnecting";
   const [walletWasActive, setWalletWasActive] = useState(walletActive);
   const demoMode = !walletActive && demoPreference;
+  // Parse the wallet address once before any screen uses it.
+  const walletAddress = parseWalletAddress(address);
 
+  // Disconnecting the wallet turns demo mode back on.
   if (walletActive !== walletWasActive) {
     setWalletWasActive(walletActive);
     if (!walletActive) {
@@ -36,40 +44,7 @@ export function App() {
     }
   }
 
-  // TODO: use the submitted transaction hash once deposit and withdraw return one.
-  const successTxId =
-    successSource === "deposit"
-      ? demoDepositTxId
-      : successSource === "withdrawal"
-        ? demoWithdrawTxId
-        : demoShieldTxId;
-
-  useEffect(() => {
-    if (isDev) {
-      return undefined;
-    }
-
-    if (!isConnected) {
-      requestedSepolia.current = false;
-      return undefined;
-    }
-
-    if (requestedSepolia.current || chainId === undefined) {
-      return undefined;
-    }
-
-    requestedSepolia.current = true;
-
-    if (Number(chainId) === sepolia.id) {
-      return undefined;
-    }
-
-    void switchNetwork(sepolia).finally(() => {
-      void close();
-    });
-    return undefined;
-  }, [chainId, close, isConnected, switchNetwork]);
-
+  // Close the connect modal after the wallet connects.
   useEffect(() => {
     if (isConnected) {
       void close();
@@ -77,6 +52,7 @@ export function App() {
     return undefined;
   }, [close, isConnected]);
 
+  // Demo on disconnects the wallet. Demo off opens the connect modal.
   function handleDemoModeChange(nextDemoMode: boolean) {
     if (nextDemoMode) {
       setDemoPreference(true);
@@ -92,6 +68,7 @@ export function App() {
     }
   }
 
+  // Screen navigation used by the views below.
   function openHome() {
     setView("home");
   }
@@ -100,13 +77,21 @@ export function App() {
     setView("earn");
   }
 
+  function openToken() {
+    setView("token");
+  }
+
   return (
-    <PhoneShell demoMode={demoMode} onDemoModeChange={handleDemoModeChange}>
-      {isDev ? <DevInjectedWallet /> : null}
+    <PhoneShell
+      demoMode={demoMode}
+      walletAddress={walletAddress}
+      onDemoModeChange={handleDemoModeChange}
+    >
+      {/* Show one screen at a time. Live deposit, withdraw, and shield need a parsed wallet address. */}
       {view === "home" ? (
         <HomeView
           demoMode={demoMode}
-          walletAddress={address}
+          walletAddress={walletAddress}
           onShield={() => {
             setView("shield");
           }}
@@ -115,16 +100,12 @@ export function App() {
         />
       ) : null}
       {view === "earn" ? (
-        <EarnView
-          onOpenToken={() => {
-            setView("token");
-          }}
-          onHome={openHome}
-          onEarn={openEarn}
-        />
+        <EarnView onOpenToken={openToken} onHome={openHome} onEarn={openEarn} />
       ) : null}
       {view === "token" ? (
         <TokenView
+          demoMode={demoMode}
+          walletAddress={walletAddress}
           onBack={openEarn}
           onDeposit={() => {
             setView("deposit");
@@ -136,46 +117,78 @@ export function App() {
           onEarn={openEarn}
         />
       ) : null}
+      {/* Demo screens use fake data. Live screens call Zama. */}
       {view === "deposit" ? (
-        <DepositView
-          demoMode={demoMode}
-          walletAddress={address}
-          onCancel={() => {
-            setView("token");
-          }}
-          onSuccess={() => {
-            setSuccessSource("deposit");
-            setView("success");
-          }}
-        />
+        demoMode ? (
+          <DemoDepositView
+            onCancel={openToken}
+            onSuccess={() => {
+              setSuccessSource("deposit");
+              setSuccessTxId(demoDepositTxId);
+              setView("success");
+            }}
+          />
+        ) : walletAddress === undefined ? null : (
+          <DepositView
+            walletAddress={walletAddress}
+            onCancel={openToken}
+            onSuccess={(txHash) => {
+              setSuccessSource("deposit");
+              setSuccessTxId(txHash);
+              setView("success");
+            }}
+          />
+        )
       ) : null}
       {view === "withdrawal" ? (
-        <WithdrawalView
-          demoMode={demoMode}
-          walletAddress={address}
-          onCancel={() => {
-            setView("token");
-          }}
-          onSuccess={() => {
-            setSuccessSource("withdrawal");
-            setView("success");
-          }}
-        />
+        demoMode ? (
+          <DemoWithdrawalView
+            onCancel={openToken}
+            onSuccess={() => {
+              setSuccessSource("withdrawal");
+              setSuccessTxId(demoWithdrawTxId);
+              setView("success");
+            }}
+          />
+        ) : walletAddress === undefined ? null : (
+          <WithdrawalView
+            walletAddress={walletAddress}
+            onCancel={openToken}
+            onSuccess={(txHash) => {
+              setSuccessSource("withdrawal");
+              setSuccessTxId(txHash);
+              setView("success");
+            }}
+          />
+        )
       ) : null}
       {view === "shield" ? (
-        <ShieldView
-          demoMode={demoMode}
-          walletAddress={address}
-          onCancel={openHome}
-          onSuccess={() => {
-            setSuccessSource("shield");
-            setView("success");
-          }}
-        />
+        demoMode ? (
+          <DemoShieldView
+            onCancel={openHome}
+            onSuccess={() => {
+              setSuccessSource("shield");
+              setSuccessTxId(demoShieldTxId);
+              setView("success");
+            }}
+          />
+        ) : walletAddress === undefined ? null : (
+          <ShieldView
+            walletAddress={walletAddress}
+            onCancel={openHome}
+            onSuccess={(txHash) => {
+              setSuccessSource("shield");
+              setSuccessTxId(txHash);
+              setView("success");
+            }}
+          />
+        )
       ) : null}
+      {/* Success uses a demo tx id in demo mode and the real hash otherwise. */}
       {view === "success" ? (
         <SuccessView
           txId={successTxId}
+          demoMode={demoMode}
           onClose={() => {
             setView(successSource === "shield" ? "home" : "token");
           }}

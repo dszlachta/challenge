@@ -80,7 +80,16 @@
   },
   "overrides": [
     {
-      "files": ["app/**", "deposits/**", "withdrawals/**", "shields/**"],
+      "files": [
+        "app/**",
+        "confidential-assets/**",
+        "deposits/**",
+        "withdrawals/**",
+        "shields/**",
+        "ui/**",
+        "helpers/**",
+        "vaults/**"
+      ],
       "rules": {
         "compat/compat": "error",
         "es-x/no-class-static-block": "error",

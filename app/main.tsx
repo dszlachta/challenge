@@ -19,6 +19,7 @@ createRoot(root).render(
   <StrictMode>
     <WagmiProvider config={wagmiAdapter.wagmiConfig}>
       <QueryClientProvider client={queryClient}>
+        {/* Zama: provide the SDK config to the app */}
         <ZamaProvider config={zamaConfig}>
           <App />
         </ZamaProvider>

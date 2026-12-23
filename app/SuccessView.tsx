@@ -1,32 +1,48 @@
-export function SuccessView({ txId, onClose }: { txId: string; onClose: () => void }) {
-  const explorerTxUrl = `https://sepolia.etherscan.io/tx/${txId}`;
+import { sepolia } from "@reown/appkit/networks";
+import { FormTitle } from "../ui/FormTitle";
+import { PrimaryButton } from "../ui/PrimaryButton";
+import { chainDisplay, useSupportedChainId } from "./chain";
+
+export function SuccessView({
+  txId,
+  demoMode,
+  onClose,
+}: {
+  txId: string;
+  demoMode: boolean;
+  onClose: () => void;
+}) {
+  const liveChainId = useSupportedChainId();
+  const chainId = demoMode ? sepolia.id : liveChainId;
+  const network = chainDisplay[chainId];
+  const explorerTxUrl = network.explorerTxUrl?.(txId);
 
   return (
     <div className="flex h-full flex-col px-5 pt-8 pb-6">
-      <h1 className="text-center font-display text-[28px] leading-none text-white">Success</h1>
+      <FormTitle>Success</FormTitle>
 
       <div className="mt-16 flex flex-col items-center">
         <div className="flex h-24 w-24 items-center justify-center rounded-full bg-apy text-black">
           <CheckIcon />
         </div>
         <p className="mt-8 text-center text-[15px] text-muted">Transaction submitted</p>
-        <a
-          href={explorerTxUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 break-all text-center text-[15px] text-[#7aa2ff]"
-        >
-          View on Sepolia explorer
-        </a>
+        {explorerTxUrl === undefined ? (
+          <p className="mt-3 break-all text-center text-[15px] text-[#7aa2ff]">{txId}</p>
+        ) : (
+          <a
+            href={explorerTxUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 break-all text-center text-[15px] text-[#7aa2ff]"
+          >
+            {network.explorerLabel}
+          </a>
+        )}
       </div>
 
-      <button
-        type="button"
-        className="mt-auto rounded-full bg-gold py-3.5 text-[16px] text-black"
-        onClick={onClose}
-      >
+      <PrimaryButton className="mt-auto w-full" onClick={onClose}>
         Close
-      </button>
+      </PrimaryButton>
     </div>
   );
 }

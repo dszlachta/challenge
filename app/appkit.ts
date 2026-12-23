@@ -15,7 +15,7 @@ export const isDev = (import.meta.env.ENV ?? "").toLowerCase() === "dev";
 
 const anvil = { ...foundry, name: "Anvil" };
 
-export const networks = (isDev ? [sepolia, anvil] : [sepolia]) as [
+export const networks = (isDev ? [anvil, sepolia] : [sepolia]) as [
   AppKitNetwork,
   ...AppKitNetwork[],
 ];
