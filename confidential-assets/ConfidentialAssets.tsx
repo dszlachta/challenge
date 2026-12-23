@@ -1,7 +1,7 @@
 import { useConfidentialBalance, useGrantPermit, useHasPermit } from "@zama-fhe/react-sdk";
 import { useMemo, useState } from "react";
-import { useCusdcAddress } from "../app/cusdc";
-import { hiddenBalance, usdcDecimals } from "../app/usdc";
+import { useCusdcAddress } from "../tokens/cusdc";
+import { hiddenBalance, usdcDecimals } from "../tokens/usdc";
 import { formatTokenAmount } from "../helpers/amount";
 import type { WalletAddress } from "../helpers/walletAddress";
 import { Card } from "../ui/Card";

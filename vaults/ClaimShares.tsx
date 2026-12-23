@@ -2,7 +2,7 @@ import { matchZamaError } from "@zama-fhe/sdk";
 import type { Batch } from "@zama-fhe/sdk/vaults";
 import { useBatch, useClaim } from "@zama-fhe/react-sdk/vaults";
 import { useCallback, useEffect, useState } from "react";
-import { useSupportedChainId } from "../app/chain";
+import { useSupportedChainId } from "../chain/chain";
 import type { WalletAddress } from "../helpers/walletAddress";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { Spinner } from "../ui/Spinner";

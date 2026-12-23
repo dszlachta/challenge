@@ -3,7 +3,7 @@ import { createConfig as createZamaConfig } from "@zama-fhe/react-sdk/wagmi";
 import { sepolia as sepoliaFhe, anvil as anvilFhe } from "@zama-fhe/sdk/chains";
 import type { Config as WagmiConfig } from "wagmi";
 import { cleartext } from "@zama-fhe/sdk";
-import { chainAddresses } from "./addresses";
+import { chainAddresses } from "../chain/addresses";
 
 /**
  * Creates a new Zama configuration to be passed to the Zama Provider.

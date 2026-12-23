@@ -1,5 +1,5 @@
+import { BottomNav } from "../app/BottomNav";
 import { ScreenHeader } from "../ui/ScreenHeader";
-import { BottomNav } from "./BottomNav";
 
 type AssetCard = {
   id: string;

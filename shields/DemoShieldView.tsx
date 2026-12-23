@@ -1,6 +1,6 @@
 import { sepolia } from "@reown/appkit/networks";
-import { chainDisplay } from "../app/chain";
-import { useUsdcBalance } from "../app/usdc";
+import { chainDisplay } from "../chain/chain";
+import { useUsdcBalance } from "../tokens/usdc";
 import { isPositiveAmount } from "../helpers/amount";
 import { wait } from "../helpers/wait";
 import { ShieldForm } from "./ShieldForm";

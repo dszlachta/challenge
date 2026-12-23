@@ -1,6 +1,6 @@
 import { sepolia } from "@reown/appkit/networks";
 import { useState } from "react";
-import { chainDisplay } from "../app/chain";
+import { chainDisplay } from "../chain/chain";
 import { demoDepositAmount } from "../demo-data";
 import { isPositiveAmount } from "../helpers/amount";
 import { wait } from "../helpers/wait";

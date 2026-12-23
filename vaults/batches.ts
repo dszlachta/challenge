@@ -1,5 +1,5 @@
 import type { BatchRef } from "@zama-fhe/sdk/vaults";
-import { chainAddresses, type SupportedChainId } from "../app/addresses";
+import { chainAddresses, type SupportedChainId } from "../chain/addresses";
 import type { WalletAddress } from "../helpers/walletAddress";
 
 export type StoredBatch = BatchRef & { vaultId: string };

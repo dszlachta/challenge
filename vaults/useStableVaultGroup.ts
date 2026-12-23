@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useSupportedChainId } from "../app/chain";
+import { useSupportedChainId } from "../chain/chain";
 import { stableVaultGroup } from "./vaults";
 
 /**

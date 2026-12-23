@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { hiddenBalance } from "../app/usdc";
+import { hiddenBalance } from "../tokens/usdc";
 import { demoCusdcBalance } from "../demo-data";
 import { Card } from "../ui/Card";
 import { PrimaryButton } from "../ui/PrimaryButton";

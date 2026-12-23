@@ -1,10 +1,10 @@
 import { erc20Abi } from "viem";
 import { useReadContract } from "wagmi";
+import { chainAddresses } from "../chain/addresses";
+import { useSupportedChainId } from "../chain/chain";
 import { demoUsdcBalance } from "../demo-data";
 import { formatTokenAmount } from "../helpers/amount";
 import type { WalletAddress } from "../helpers/walletAddress";
-import { chainAddresses } from "./addresses";
-import { useSupportedChainId } from "./chain";
 
 export const usdcDecimals = 6;
 export const hiddenBalance = "*".repeat(usdcDecimals);

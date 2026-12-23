@@ -1,4 +1,4 @@
-import { useSupportedChainId } from "../app/chain";
+import { useSupportedChainId } from "../chain/chain";
 import type { WalletAddress } from "../helpers/walletAddress";
 import { isVaultBatcher, loadBatches } from "./batches";
 import { ClaimCusdc } from "./ClaimShares";

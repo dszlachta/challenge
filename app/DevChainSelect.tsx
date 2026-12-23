@@ -1,6 +1,6 @@
 import { foundry, sepolia } from "@reown/appkit/networks";
 import { useConnection, useSwitchChain } from "wagmi";
-import { isSupportedChainId } from "./addresses";
+import { isSupportedChainId } from "../chain/addresses";
 
 const anvil = { ...foundry, name: "Anvil" };
 

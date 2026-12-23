@@ -82,8 +82,14 @@
     {
       "files": [
         "app/**",
+        "chain/**",
         "confidential-assets/**",
         "deposits/**",
+        "earn/**",
+        "home/**",
+        "success/**",
+        "token/**",
+        "tokens/**",
         "withdrawals/**",
         "shields/**",
         "ui/**",

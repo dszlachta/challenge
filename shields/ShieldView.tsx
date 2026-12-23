@@ -1,8 +1,8 @@
 import { useShield } from "@zama-fhe/react-sdk";
 import { parseUnits } from "viem";
-import { chainDisplay, useSupportedChainId } from "../app/chain";
-import { useCusdcAddress } from "../app/cusdc";
-import { usdcDecimals, useUsdcBalance } from "../app/usdc";
+import { chainDisplay, useSupportedChainId } from "../chain/chain";
+import { useCusdcAddress } from "../tokens/cusdc";
+import { usdcDecimals, useUsdcBalance } from "../tokens/usdc";
 import { isPositiveAmount } from "../helpers/amount";
 import { shortenAddress } from "../helpers/shortenAddress";
 import type { WalletAddress } from "../helpers/walletAddress";

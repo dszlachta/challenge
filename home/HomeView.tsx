@@ -1,13 +1,13 @@
+import { BottomNav } from "../app/BottomNav";
 import { ConfidentialAssets } from "../confidential-assets/ConfidentialAssets";
 import { DemoConfidentialAssets } from "../confidential-assets/DemoConfidentialAssets";
 import type { WalletAddress } from "../helpers/walletAddress";
+import { useUsdcBalance } from "../tokens/usdc";
 import { Card } from "../ui/Card";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ScreenHeader } from "../ui/ScreenHeader";
 import { ShieldIcon } from "../ui/ShieldIcon";
 import { UsdcIcon } from "../ui/UsdcIcon";
-import { BottomNav } from "./BottomNav";
-import { useUsdcBalance } from "./usdc";
 
 const actions = [
   { id: "deposit", label: "Deposit", tone: "gold" },

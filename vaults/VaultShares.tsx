@@ -1,12 +1,12 @@
 import { useConfidentialBalance, useGrantPermit, useHasPermit } from "@zama-fhe/react-sdk";
 import { useMemo, useState } from "react";
-import { useCShareAddress } from "../app/cshare";
-import { hiddenBalance, usdcDecimals } from "../app/usdc";
 import { formatTokenAmount } from "../helpers/amount";
 import type { WalletAddress } from "../helpers/walletAddress";
+import { hiddenBalance, usdcDecimals } from "../tokens/usdc";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ShareIcon } from "../ui/ShareIcon";
 import { ClaimShares } from "./ClaimShares";
+import { useCShareAddress } from "./cshare";
 import { StoredBatches } from "./StoredBatches";
 
 type VaultSharesProps = { walletAddress: WalletAddress };

@@ -1,7 +1,7 @@
 import { sepolia } from "@reown/appkit/networks";
+import { chainDisplay, useSupportedChainId } from "../chain/chain";
 import { FormTitle } from "../ui/FormTitle";
 import { PrimaryButton } from "../ui/PrimaryButton";
-import { chainDisplay, useSupportedChainId } from "./chain";
 
 export function SuccessView({
   txId,

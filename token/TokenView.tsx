@@ -1,3 +1,4 @@
+import { BottomNav } from "../app/BottomNav";
 import type { WalletAddress } from "../helpers/walletAddress";
 import { BackHeader } from "../ui/BackHeader";
 import { Card } from "../ui/Card";
@@ -6,7 +7,6 @@ import { PrimaryButton } from "../ui/PrimaryButton";
 import { DemoVaultShares } from "../vaults/DemoVaultShares";
 import { VaultRedeems } from "../vaults/VaultRedeems";
 import { VaultShares } from "../vaults/VaultShares";
-import { BottomNav } from "./BottomNav";
 import tvlGraph from "./tvl-graph.png";
 
 const tabs = ["Overview", "Your Balance", "Breakdown"] as const;

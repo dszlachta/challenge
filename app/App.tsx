@@ -8,11 +8,11 @@ import { DemoShieldView } from "../shields/DemoShieldView";
 import { ShieldView } from "../shields/ShieldView";
 import { DemoWithdrawalView } from "../withdrawals/DemoWithdrawalView";
 import { WithdrawalView } from "../withdrawals/WithdrawalView";
-import { EarnView } from "./EarnView";
-import { HomeView } from "./HomeView";
+import { EarnView } from "../earn/EarnView";
+import { HomeView } from "../home/HomeView";
+import { SuccessView } from "../success/SuccessView";
+import { TokenView } from "../token/TokenView";
 import { PhoneShell } from "./PhoneShell";
-import { SuccessView } from "./SuccessView";
-import { TokenView } from "./TokenView";
 import type { ViewId } from "./views";
 
 type SuccessSource = "deposit" | "withdrawal" | "shield";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { hiddenBalance } from "../app/usdc";
+import { hiddenBalance } from "../tokens/usdc";
 import { demoShareBalance } from "../demo-data";
 import { PrimaryButton } from "../ui/PrimaryButton";
 import { ShareIcon } from "../ui/ShareIcon";

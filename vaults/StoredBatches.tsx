@@ -1,5 +1,5 @@
 import { useBatch } from "@zama-fhe/react-sdk/vaults";
-import { useSupportedChainId } from "../app/chain";
+import { useSupportedChainId } from "../chain/chain";
 import type { WalletAddress } from "../helpers/walletAddress";
 import { isVaultBatcher, loadBatches, type BatchDirection, type StoredBatch } from "./batches";
 

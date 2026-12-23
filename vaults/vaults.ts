@@ -1,5 +1,5 @@
 import { defineVault, defineVaultGroup } from "@zama-fhe/sdk/vaults";
-import { chainAddresses, type SupportedChainId } from "../app/addresses";
+import { chainAddresses, type SupportedChainId } from "../chain/addresses";
 
 /**
  * Returns the vault group configuration
