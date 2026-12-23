@@ -3,16 +3,18 @@ import { sepolia } from "@reown/appkit/networks";
 import { useEffect, useRef, useState } from "react";
 import { isDev } from "./appkit";
 import { DepositView } from "../deposits/DepositView";
-import { demoDepositTxId, demoWithdrawTxId } from "../demo-data";
+import { demoDepositTxId, demoShieldTxId, demoWithdrawTxId } from "../demo-data";
+import { ShieldView } from "../shields/ShieldView";
 import { WithdrawalView } from "../withdrawals/WithdrawalView";
 import { DevInjectedWallet } from "./DevInjectedWallet";
 import { EarnView } from "./EarnView";
+import { HomeView } from "./HomeView";
 import { PhoneShell } from "./PhoneShell";
 import { SuccessView } from "./SuccessView";
 import { TokenView } from "./TokenView";
 import type { ViewId } from "./views";
 
-type SuccessSource = "deposit" | "withdrawal";
+type SuccessSource = "deposit" | "withdrawal" | "shield";
 
 export function App() {
   const { open, close } = useAppKit();
@@ -35,7 +37,12 @@ export function App() {
   }
 
   // TODO: use the submitted transaction hash once deposit and withdraw return one.
-  const successTxId = successSource === "deposit" ? demoDepositTxId : demoWithdrawTxId;
+  const successTxId =
+    successSource === "deposit"
+      ? demoDepositTxId
+      : successSource === "withdrawal"
+        ? demoWithdrawTxId
+        : demoShieldTxId;
 
   useEffect(() => {
     if (isDev) {
@@ -85,27 +92,48 @@ export function App() {
     }
   }
 
+  function openHome() {
+    setView("home");
+  }
+
+  function openEarn() {
+    setView("earn");
+  }
+
   return (
     <PhoneShell demoMode={demoMode} onDemoModeChange={handleDemoModeChange}>
       {isDev ? <DevInjectedWallet /> : null}
       {view === "home" ? (
+        <HomeView
+          demoMode={demoMode}
+          walletAddress={address}
+          onShield={() => {
+            setView("shield");
+          }}
+          onHome={openHome}
+          onEarn={openEarn}
+        />
+      ) : null}
+      {view === "earn" ? (
         <EarnView
           onOpenToken={() => {
             setView("token");
           }}
+          onHome={openHome}
+          onEarn={openEarn}
         />
       ) : null}
       {view === "token" ? (
         <TokenView
-          onBack={() => {
-            setView("home");
-          }}
+          onBack={openEarn}
           onDeposit={() => {
             setView("deposit");
           }}
           onWithdraw={() => {
             setView("withdrawal");
           }}
+          onHome={openHome}
+          onEarn={openEarn}
         />
       ) : null}
       {view === "deposit" ? (
@@ -134,11 +162,22 @@ export function App() {
           }}
         />
       ) : null}
+      {view === "shield" ? (
+        <ShieldView
+          demoMode={demoMode}
+          walletAddress={address}
+          onCancel={openHome}
+          onSuccess={() => {
+            setSuccessSource("shield");
+            setView("success");
+          }}
+        />
+      ) : null}
       {view === "success" ? (
         <SuccessView
           txId={successTxId}
           onClose={() => {
-            setView("token");
+            setView(successSource === "shield" ? "home" : "token");
           }}
         />
       ) : null}

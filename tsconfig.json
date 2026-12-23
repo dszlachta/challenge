@@ -9,6 +9,8 @@
     "deposits/**/*.tsx",
     "withdrawals/**/*.ts",
     "withdrawals/**/*.tsx",
+    "shields/**/*.ts",
+    "shields/**/*.tsx",
     "demo-data.ts",
     "demo-data.json",
     "vite.config.ts"

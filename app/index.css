@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @source "../deposits";
 @source "../withdrawals";
+@source "../shields";
 
 @theme {
   --color-canvas: #050505;
@@ -28,5 +29,5 @@ body,
 }
 
 button {
-  font: inherit;
+  font-family: inherit;
 }

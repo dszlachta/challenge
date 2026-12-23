@@ -23,7 +23,15 @@ const assets: AssetCard[] = [
   { id: "gold", name: "Gold", soon: true, icon: "gold" },
 ];
 
-export function EarnView({ onOpenToken }: { onOpenToken: () => void }) {
+export function EarnView({
+  onOpenToken,
+  onHome,
+  onEarn,
+}: {
+  onOpenToken: () => void;
+  onHome: () => void;
+  onEarn: () => void;
+}) {
   return (
     <>
       <header className="flex items-center justify-between px-5 pt-4 pb-3">
@@ -78,7 +86,7 @@ export function EarnView({ onOpenToken }: { onOpenToken: () => void }) {
         </div>
       </div>
 
-      <BottomNav />
+      <BottomNav active="earn" onHome={onHome} onEarn={onEarn} />
     </>
   );
 }

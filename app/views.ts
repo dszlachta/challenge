@@ -1,1 +1,1 @@
-export type ViewId = "home" | "token" | "deposit" | "withdrawal" | "success";
+export type ViewId = "home" | "earn" | "token" | "deposit" | "withdrawal" | "shield" | "success";

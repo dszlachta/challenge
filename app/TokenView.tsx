@@ -7,10 +7,14 @@ export function TokenView({
   onBack,
   onDeposit,
   onWithdraw,
+  onHome,
+  onEarn,
 }: {
   onBack: () => void;
   onDeposit: () => void;
   onWithdraw: () => void;
+  onHome: () => void;
+  onEarn: () => void;
 }) {
   return (
     <>
@@ -102,7 +106,7 @@ export function TokenView({
         </section>
       </div>
 
-      <BottomNav />
+      <BottomNav active="earn" onHome={onHome} onEarn={onEarn} />
     </>
   );
 }

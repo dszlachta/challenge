@@ -1,6 +1,6 @@
 import { createAppKit } from "@reown/appkit/react";
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
-import { sepolia } from "@reown/appkit/networks";
+import { foundry, sepolia } from "@reown/appkit/networks";
 import type { AppKitNetwork } from "@reown/appkit/networks";
 import { QueryClient } from "@tanstack/react-query";
 
@@ -12,7 +12,10 @@ if (projectId === "") {
 
 export const isDev = import.meta.env.ENV === "DEV";
 
-export const networks = [sepolia] as [AppKitNetwork, ...AppKitNetwork[]];
+export const networks = (isDev ? [sepolia, foundry] : [sepolia]) as [
+  AppKitNetwork,
+  ...AppKitNetwork[],
+];
 
 export const wagmiAdapter = new WagmiAdapter({ projectId, networks, ssr: false });
 

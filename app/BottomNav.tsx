@@ -6,24 +6,53 @@ const tabs = [
   { id: "benefits", label: "Benefits" },
 ] as const;
 
-export function BottomNav() {
+type BottomNavProps = { active: "home" | "earn"; onHome: () => void; onEarn: () => void };
+
+export function BottomNav({ active, onHome, onEarn }: BottomNavProps) {
   return (
     <nav className="grid grid-cols-5 border-t border-card-border px-1 pt-2 pb-3" aria-label="App">
-      {tabs.map((tab) => (
-        <div
-          key={tab.id}
-          className={
-            tab.id === "earn"
-              ? "flex flex-col items-center gap-1 text-[11px] text-gold"
-              : "flex flex-col items-center gap-1 text-[11px] text-muted"
-          }
-        >
-          <TabIcon id={tab.id} />
-          {tab.label}
-        </div>
-      ))}
+      {tabs.map((tab) => {
+        const className = tabClassName(tab.id, active);
+
+        if (tab.id === "home") {
+          return (
+            <button key={tab.id} type="button" className={className} onClick={onHome}>
+              <TabIcon id={tab.id} />
+              {tab.label}
+            </button>
+          );
+        }
+
+        if (tab.id === "earn") {
+          return (
+            <button key={tab.id} type="button" className={className} onClick={onEarn}>
+              <TabIcon id={tab.id} />
+              {tab.label}
+            </button>
+          );
+        }
+
+        return (
+          <div key={tab.id} className={className} aria-disabled="true">
+            <TabIcon id={tab.id} />
+            {tab.label}
+          </div>
+        );
+      })}
     </nav>
   );
+}
+
+function tabClassName(id: (typeof tabs)[number]["id"], active: "home" | "earn"): string {
+  if (id === active) {
+    return "flex flex-col items-center gap-1 text-[11px] text-gold";
+  }
+
+  if (id === "home" || id === "earn") {
+    return "flex flex-col items-center gap-1 text-[11px] text-white";
+  }
+
+  return "flex flex-col items-center gap-1 text-[11px] text-muted opacity-40";
 }
 
 function TabIcon({ id }: { id: (typeof tabs)[number]["id"] }) {
