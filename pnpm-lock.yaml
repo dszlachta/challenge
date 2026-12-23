@@ -20,6 +20,12 @@ importers:
       '@wagmi/connectors':
         specifier: ^8.2.5
         version: 8.2.5(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@wagmi/core@3.6.10(@tanstack/query-core@5.108.9)(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.14(typescript@6.0.3)(zod@4.6.7)))(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))
+      '@zama-fhe/react-sdk':
+        specifier: ^3.10.0
+        version: 3.10.0(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@zama-fhe/sdk@3.10.0(@tanstack/query-core@5.108.9)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7)))(react@19.3.1)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))(wagmi@3.7.12(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.108.9)(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7)))
+      '@zama-fhe/sdk':
+        specifier: ^3.10.0
+        version: 3.10.0(@tanstack/query-core@5.108.9)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -140,6 +146,21 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@fhevm/sdk@0.13.9':
+    resolution: {integrity: sha512-Uzqa+avfadwmpfSBNTGBErolx8edqJPYq58Hl61StiINYR1tHbZa7iCukg7N85s5bX2EMelebK1hV20jCS4BLA==}
+    engines: {node: '>=22.0'}
+    peerDependencies:
+      ethers: '>=6.8.0'
+      typescript: '>=5.0.4'
+      viem: '>=2'
+    peerDependenciesMeta:
+      ethers:
+        optional: true
+      typescript:
+        optional: true
+      viem:
+        optional: true
+
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
     engines: {node: '>=18.18.0'}
@@ -225,6 +246,10 @@ packages:
     resolution: {integrity: sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==}
     engines: {node: ^14.21.3 || >=16}
 
+  '@noble/curves@2.0.1':
+    resolution: {integrity: sha512-vs1Az2OOTBiP4q0pwjW5aF0xp9n4MxVrmkFBxc6EKZc6ddYx5gaZiAsZoq0uRRXWbi3AT/sBqn05eRPtn1JCPw==}
+    engines: {node: '>= 20.19.0'}
+
   '@noble/hashes@1.4.0':
     resolution: {integrity: sha512-V1JJ1WTRUqHHrOSh597hURcMqVKVGL/ea3kv0gSnEdsEZ0/+VyPghM1lMNGc00z7CIQorSvbKpuJkxvuHbvdbg==}
     engines: {node: '>= 16'}
@@ -240,6 +265,10 @@ packages:
   '@noble/hashes@1.8.2':
     resolution: {integrity: sha512-VikVyIydzTgljeRv24Tm3dC6OlUzV9maz6WNtXgNsXXqSWsLggZ5SiVRjnIOuPIscCxpV/8PszvRW2mpsVgKBA==}
     engines: {node: ^14.21.3 || >=16}
+
+  '@noble/hashes@2.0.1':
+    resolution: {integrity: sha512-XlOlEbQcE9fmuXxrVTXCTlG2nlRXa9Rj3rr5Ue/+tX+nmkgbX720YHh0VR3hBF9xDvwnb8D2shVGOwNx+ulArw==}
+    engines: {node: '>= 20.19.0'}
 
   '@noble/post-quantum@0.4.1':
     resolution: {integrity: sha512-TRXjvnY9jAFNWbxOx+pKt21BNsCEWKFjMbIKwdx9CQXBudDanpY20EfOcooV7DIsRS/+Mf8D8utpUPjfGrQ8fA==}
@@ -1754,6 +1783,34 @@ packages:
     peerDependencies:
       '@solana/kit': '>=5.1.0'
 
+  '@zama-fhe/react-sdk@3.10.0':
+    resolution: {integrity: sha512-z0zWdyDVjGbNUN10ZMMD/bD/ZAksaijUPd8FVDJsMaqMCqDEA7GA4ha3DpDntvG0aDuzhJhqhwoB9p7PtBwy5w==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@tanstack/react-query': '>=5'
+      '@zama-fhe/sdk': ^3.10.0
+      react: '>=18'
+      viem: '>=2.42.0'
+      wagmi: '>=2'
+    peerDependenciesMeta:
+      wagmi:
+        optional: true
+
+  '@zama-fhe/sdk@3.10.0':
+    resolution: {integrity: sha512-55GgzutMp6XGs/oXrnw3QSqq2rYPUFW9rlyFs2xN6qJ5JG2gfskgd5rxS+QqGGdBgjIgmVIVM0aiXzTK6E5SnQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@tanstack/query-core': '>=5'
+      ethers: '>=6'
+      viem: '>=2.58.13'
+    peerDependenciesMeta:
+      '@tanstack/query-core':
+        optional: true
+      ethers:
+        optional: true
+      viem:
+        optional: true
+
   abitype@1.2.3:
     resolution: {integrity: sha512-Ofer5QUnuUdTFsBRwARMoWKOH1ND5ehwYhJ3OJ/BQO+StkwQjHw0XyVh4vDttzHB7QOFhPHa/o413PJ82gU/Tg==}
     peerDependencies:
@@ -2899,6 +2956,9 @@ packages:
       typescript:
         optional: true
 
+  wasm-feature-detect@1.10.1:
+    resolution: {integrity: sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==}
+
   webidl-conversions@3.0.1:
     resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
 
@@ -3147,6 +3207,15 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
+  '@fhevm/sdk@0.13.9(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))':
+    dependencies:
+      '@noble/curves': 2.0.1
+      '@noble/hashes': 2.0.1
+      wasm-feature-detect: 1.10.1
+    optionalDependencies:
+      typescript: 6.0.3
+      viem: 2.58.14(typescript@6.0.3)(zod@4.6.7)
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -3223,6 +3292,10 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.0
 
+  '@noble/curves@2.0.1':
+    dependencies:
+      '@noble/hashes': 2.0.1
+
   '@noble/hashes@1.4.0':
     optional: true
 
@@ -3232,6 +3305,8 @@ snapshots:
 
   '@noble/hashes@1.8.2':
     optional: true
+
+  '@noble/hashes@2.0.1': {}
 
   '@noble/post-quantum@0.4.1':
     dependencies:
@@ -5375,6 +5450,25 @@ snapshots:
       - '@solana/sysvars'
     optional: true
 
+  '@zama-fhe/react-sdk@3.10.0(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@zama-fhe/sdk@3.10.0(@tanstack/query-core@5.108.9)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7)))(react@19.3.1)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))(wagmi@3.7.12(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.108.9)(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7)))':
+    dependencies:
+      '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
+      '@zama-fhe/sdk': 3.10.0(@tanstack/query-core@5.108.9)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))
+      react: 19.3.1
+      viem: 2.58.14(typescript@6.0.3)(zod@4.6.7)
+    optionalDependencies:
+      wagmi: 3.7.12(@coinbase/wallet-sdk@4.3.6(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.3.1))(zod@4.6.7))(@safe-global/safe-apps-provider@0.18.6(typescript@6.0.3)(zod@4.6.7))(@safe-global/safe-apps-sdk@9.1.0(typescript@6.0.3)(zod@4.6.7))(@tanstack/query-core@5.108.9)(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))
+
+  '@zama-fhe/sdk@3.10.0(@tanstack/query-core@5.108.9)(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))':
+    dependencies:
+      '@fhevm/sdk': 0.13.9(typescript@6.0.3)(viem@2.58.14(typescript@6.0.3)(zod@4.6.7))
+      zod: 4.6.7
+    optionalDependencies:
+      '@tanstack/query-core': 5.108.9
+      viem: 2.58.14(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - typescript
+
   abitype@1.2.3(typescript@6.0.3)(zod@3.22.4):
     optionalDependencies:
       typescript: 6.0.3
@@ -6527,6 +6621,8 @@ snapshots:
       - accounts
       - immer
 
+  wasm-feature-detect@1.10.1: {}
+
   webidl-conversions@3.0.1: {}
 
   whatwg-url@5.0.0:
@@ -6583,8 +6679,7 @@ snapshots:
   zod@3.25.76:
     optional: true
 
-  zod@4.6.7:
-    optional: true
+  zod@4.6.7: {}
 
   zustand@5.0.0(@types/react@19.3.4)(react@19.3.1)(use-sync-external-store@1.4.0(react@19.3.1)):
     optionalDependencies:
