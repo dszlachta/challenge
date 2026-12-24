@@ -8,3 +8,4 @@ export const demoShareBalance = demoData.shareBalance;
 export const demoDepositTxId = demoData.depositTxId;
 export const demoWithdrawTxId = demoData.withdrawTxId;
 export const demoShieldTxId = demoData.shieldTxId;
+export const demoUnshieldTxId = demoData.unshieldTxId;

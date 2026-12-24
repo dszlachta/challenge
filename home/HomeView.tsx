@@ -1,4 +1,5 @@
 import { BottomNav } from "../app/BottomNav";
+import { demoUnshieldTxId } from "../demo-data";
 import { ConfidentialAssets } from "../confidential-assets/ConfidentialAssets";
 import { DemoConfidentialAssets } from "../confidential-assets/DemoConfidentialAssets";
 import type { WalletAddress } from "../helpers/walletAddress";
@@ -20,11 +21,19 @@ type HomeViewProps = {
   demoMode: boolean;
   walletAddress: WalletAddress | undefined;
   onShield: () => void;
+  onUnshield: (txHash: string) => void;
   onHome: () => void;
   onEarn: () => void;
 };
 
-export function HomeView({ demoMode, walletAddress, onShield, onHome, onEarn }: HomeViewProps) {
+export function HomeView({
+  demoMode,
+  walletAddress,
+  onShield,
+  onUnshield,
+  onHome,
+  onEarn,
+}: HomeViewProps) {
   const usdcBalance = useUsdcBalance(demoMode, walletAddress);
 
   return (
@@ -58,9 +67,9 @@ export function HomeView({ demoMode, walletAddress, onShield, onHome, onEarn }: 
         </Card>
 
         {demoMode ? (
-          <DemoConfidentialAssets />
+          <DemoConfidentialAssets onUnshield={() => onUnshield(demoUnshieldTxId)} />
         ) : walletAddress === undefined ? null : (
-          <ConfidentialAssets walletAddress={walletAddress} />
+          <ConfidentialAssets walletAddress={walletAddress} onUnshield={onUnshield} />
         )}
       </div>
 

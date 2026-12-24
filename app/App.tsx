@@ -15,7 +15,7 @@ import { TokenView } from "../token/TokenView";
 import { PhoneShell } from "./PhoneShell";
 import type { ViewId } from "./views";
 
-type SuccessSource = "deposit" | "withdrawal" | "shield";
+type SuccessSource = "deposit" | "withdrawal" | "shield" | "unshield";
 
 export function App() {
   // Wallet modal and connection state from Reown.
@@ -94,6 +94,11 @@ export function App() {
           walletAddress={walletAddress}
           onShield={() => {
             setView("shield");
+          }}
+          onUnshield={(txHash) => {
+            setSuccessSource("unshield");
+            setSuccessTxId(txHash);
+            setView("success");
           }}
           onHome={openHome}
           onEarn={openEarn}
@@ -190,7 +195,7 @@ export function App() {
           txId={successTxId}
           demoMode={demoMode}
           onClose={() => {
-            setView(successSource === "shield" ? "home" : "token");
+            setView(successSource === "shield" || successSource === "unshield" ? "home" : "token");
           }}
         />
       ) : null}
