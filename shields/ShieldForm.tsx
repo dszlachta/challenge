@@ -21,6 +21,8 @@ type ShieldFormProps = {
   networkValue: string;
   networkLabel: string;
   balance: string;
+  initialAmount?: string;
+  amountDisabled?: boolean;
   onCancel: () => void;
   onSubmit: (amount: string) => Promise<void>;
 };
@@ -30,16 +32,19 @@ export function ShieldForm({
   networkValue,
   networkLabel,
   balance,
+  initialAmount = "",
+  amountDisabled = false,
   onCancel,
   onSubmit,
 }: ShieldFormProps) {
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState(initialAmount);
   const [status, setStatus] = useState<ShieldStatus>("idle");
   const [error, setError] = useState<string | null>(null);
 
   const receiveAmount = amount === "" ? "0" : amount;
   const receiveUsd = formatUsd(amount);
   const busy = status === "loading";
+  const amountLocked = busy || amountDisabled;
 
   async function submit() {
     setError(null);
@@ -63,7 +68,7 @@ export function ShieldForm({
       <FieldLabel>Enter amount</FieldLabel>
       <AmountPanel
         amount={amount}
-        disabled={busy}
+        disabled={amountLocked}
         balance={balance}
         token={<TokenPill filled icon={<UsdcIcon />} label="USDC" />}
         onAmountChange={setAmount}

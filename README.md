@@ -27,12 +27,20 @@ demo-data.json         Demo balances and transaction ids
 
 Each feature directory has its own README.
 
-## Run against Sepolia
+## Setup
 
-Copy `.env.example` to `.env` and set `VITE_REOWN_PROJECT_ID`. Then:
+Need Node 22.18 or newer and pnpm 11 or newer.
 
 ```bash
 pnpm install
+cp .env.example .env
+```
+
+Set `VITE_REOWN_PROJECT_ID` in `.env` to a project id from [Reown Dashboard](https://dashboard.reown.com). The app will not start without it.
+
+## Run against Sepolia
+
+```bash
 ENV=dev pnpm dev
 ```
 
@@ -40,7 +48,7 @@ Open the Vite URL, turn **Demo mode** off, connect a wallet, and select **Sepoli
 
 ## Run against the local chain
 
-The local chain needs Docker, pnpm, and Node 22.18 or newer. From the repository root:
+The local chain also needs Docker. From the repository root:
 
 ```bash
 pnpm local:up

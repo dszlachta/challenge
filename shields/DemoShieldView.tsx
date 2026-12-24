@@ -1,8 +1,9 @@
 import { sepolia } from "@reown/appkit/networks";
 import { chainDisplay } from "../chain/chain";
-import { useUsdcBalance } from "../tokens/usdc";
+import { demoShieldAmount } from "../demo-data";
 import { isPositiveAmount } from "../helpers/amount";
 import { wait } from "../helpers/wait";
+import { useUsdcBalance } from "../tokens/usdc";
 import { ShieldForm } from "./ShieldForm";
 
 const mockShieldFrom = "0x60a304...92d075";
@@ -26,6 +27,8 @@ export function DemoShieldView({ onCancel, onSuccess }: DemoShieldViewProps) {
       networkValue={chainDisplay[sepolia.id].value}
       networkLabel={chainDisplay[sepolia.id].label}
       balance={usdcBalance.amount}
+      initialAmount={demoShieldAmount}
+      amountDisabled
       onCancel={onCancel}
       onSubmit={onSubmit}
     />

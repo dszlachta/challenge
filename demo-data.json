@@ -1,11 +1,12 @@
 {
   "depositAmount": "100.00",
   "withdrawAmount": "50.00",
+  "shieldAmount": "250.00",
   "usdcBalance": "100.00",
-  "cusdcBalance": "100.00",
+  "cusdcBalance": "250.00",
   "shareBalance": "100.00",
-  "depositTxId": "0x8f3a1c9e2b7d4a6f0c5e8b1d3a7f9c2e4b6d8a0f1c3e5b7d9a2c4e6f8b0d2a4c",
-  "withdrawTxId": "0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
-  "shieldTxId": "0x9c4e2a7b1d5f8c0e3a6b9d2f4c7e1a5b8d0f3c6e9a2b5d8f1c4e7a0b3d6f9c2e",
+  "depositTxId": "0x2d3b1e026bc55411aeab72181bb043b270649ce314ed587bf88a3cb7cd774157",
+  "withdrawTxId": "0x6fb9ad1333ea0382ee0e196339c56769962b2b1cd5ef762e6bf2a038af4e01d5",
+  "shieldTxId": "0x9baa30c1322fa12646dcfd4baaf45125aa65e1210591322883aa465cb5fc3218",
   "unshieldTxId": "0x4b7d1e9a2c5f8b0d3e6a9c2f5b8d1e4a7c0f3b6d9e2a5c8f1b4d7e0a3c6f9b2d"
 }

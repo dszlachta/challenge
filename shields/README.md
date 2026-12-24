@@ -1,6 +1,6 @@
 # Shields
 
-Convert public USDC into confidential cUSDC. The live path sends a real shield transaction. The demo path waits briefly and then shows success.
+Convert public USDC into confidential cUSDC. The live path sends a real shield transaction. The demo path shows a fixed amount, waits briefly, and then shows success.
 
 ## Zama
 
